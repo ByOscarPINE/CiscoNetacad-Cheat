@@ -50,8 +50,8 @@
                         --jump-height: -30px;
                         --anim-dur: 1.4s;
                         position: fixed;
-                        bottom: 10px;
-                        right: 10px;
+                        top: 10px;
+                        left: 10px;
                         z-index: 99999;
                         pointer-events: none;
                     }
@@ -648,12 +648,12 @@
 
             if (dragTarget && (!dragTarget.style.position || dragTarget.classList.contains('main'))) {
                 dragTarget.style.position = 'fixed';
-                dragTarget.style.bottom = '10px';
-                dragTarget.style.right = '10px';
+                dragTarget.style.top = '10px';
+                dragTarget.style.left = '10px';
                 dragTarget.style.zIndex = '99999';
             }
 
-            let initialRight, initialBottom;
+            let initialTop, initialLeft;
 
             dragTarget?.addEventListener('mousedown', (e) => {
                 if (e.target.closest('.settings_menu, .terms_menu, input, label, a')) return;
@@ -662,17 +662,17 @@
                 startY = e.clientY;
 
                 const computed = window.getComputedStyle(dragTarget);
-                initialRight = parseInt(computed.right) || 0;
-                initialBottom = parseInt(computed.bottom) || 0;
+                initialTop = parseInt(computed.top) || 0;
+                initialLeft = parseInt(computed.left) || 0;
 
                 function onMouseMove(moveEvent) {
-                    const dx = startX - moveEvent.clientX;
-                    const dy = startY - moveEvent.clientY;
+                    const dx = moveEvent.clientX - startX;
+                    const dy = moveEvent.clientY - startY;
 
                     if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
                         isDragging = true;
-                        dragTarget.style.right = (initialRight + dx) + 'px';
-                        dragTarget.style.bottom = (initialBottom + dy) + 'px';
+                        dragTarget.style.left = (initialLeft + dx) + 'px';
+                        dragTarget.style.top = (initialTop + dy) + 'px';
                         dragTarget.style.cursor = 'grabbing';
                     }
                 }
